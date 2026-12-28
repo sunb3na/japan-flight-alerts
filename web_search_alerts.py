@@ -5,12 +5,13 @@ from google import genai
 
 GEMINI_API_KEY = os.environ['GEMINI_API_KEY']
 DISCORD_WEBHOOK = os.environ['DISCORD_WEBHOOK']
+DISCORD_PING = "@everyone"  # Change to "<@YOUR_USER_ID>" if you only want to ping yourself
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
 URLS_TO_CHECK = [
-    ("ZIPAIR Official Press Releases", "https://prnewswire.com"),
-    ("Secret Flying Malaysia Deals", "https://secretflying.com"),
+    ("ZIPAIR Official Press Releases", "https://prnewswire.com" + "/news/zipair-tokyo,-inc./"),
+    ("Secret Flying Malaysia Deals", "https://secretflying.com" + "/malaysia-deals/"),
 ]
 
 HEADERS = {
@@ -35,7 +36,12 @@ Analyze the scraped webpage text below from airline/deal sites. Look ONLY for:
 Rules:
 - Ignore old/unrelated news or flights departing outside Malaysia.
 - If there are NO relevant ZIPAIR 2027 schedule announcements or KUL-Japan flight deals in the text, reply strictly with the single word: NONE
-- If found, summarize clearly in 3-5 bullet points with Airline, Route, Promo/Schedule Details, and Source URL.
+- If found, format the output strictly using these exact 5 bullet points (no extra intro or outro text):
+* **Airline:** [Airline Name]
+* **Route:** [Origin to Destination]
+* **Price / Promo:** [Price in RM/currency or Promo Name]
+* **Dates / Schedule:** [Travel period or Schedule release details]
+* **Link / Source:** [Direct URL]
 
 Scraped Content:
 {combined_text}
@@ -50,5 +56,5 @@ result = response.text.strip()
 
 if result and result != "NONE":
     requests.post(DISCORD_WEBHOOK, json={
-        "content": f"🌐 **Japan Flight Web & Schedule Alert!**\n\n{result}"
+        "content": f"{DISCORD_PING}\n✈️ **JAPAN FLIGHT ALERT** | *Web & Schedule Monitor*\n\n{result}"
     })
