@@ -1,19 +1,18 @@
 name: Daily Web Flight Search
 on:
-  schedule:
-    - cron: '0 1,13 * * *' # Runs twice daily at 9:00 AM and 9:00 PM MYT (01:00 and 13:00 UTC)
-  workflow_dispatch:
-
+schedule:
+- cron: '0 1,13 * * *'
+workflow_dispatch:
 jobs:
-  search:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install google-genai requests
-      - env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: python web_search_alerts.py
+search:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-python@v5
+with:
+python-version: '3.11'
+- run: pip install google-genai requests beautifulsoup4
+- env:
+GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+run: python web_search_alerts.py
