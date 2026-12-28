@@ -11,6 +11,7 @@ API_HASH = os.environ['API_HASH']
 SESSION_STRING = os.environ['SESSION_STRING']
 DISCORD_WEBHOOK = os.environ['DISCORD_WEBHOOK']
 GEMINI_API_KEY = os.environ['GEMINI_API_KEY']
+DISCORD_PING = "@everyone"  # Change to "<@YOUR_USER_ID>" if you only want to ping yourself
 
 CHANNELS = {
     -1001748858412: {
@@ -29,7 +30,12 @@ def analyze_with_gemini(post_text, group_name):
     prompt = f"""
     Analyze this Telegram message from "{group_name}". Is it a genuine flight ticket deal or promotion to Japan, Tokyo, or Osaka?
     - If NO (e.g., general discussion, news, expired deal, or unrelated), reply strictly with: IGNORE
-    - If YES, summarize the deal cleanly for Discord in 3-4 bullet points (Route, Airline, Price, Travel Dates) and include the booking link if present.
+    - If YES, format the output strictly using these exact 5 bullet points (no extra intro or outro text):
+    * **Airline:** [Airline Name or "Not specified"]
+    * **Route:** [Origin to Destination]
+    * **Price / Promo:** [Price or Promo details]
+    * **Dates / Schedule:** [Travel dates or "Not specified"]
+    * **Link / Source:** [Booking link if present, otherwise "Check Telegram post"]
 
     Message:
     {post_text}
@@ -51,5 +57,5 @@ with TelegramClient(StringSession(SESSION_STRING), API_ID, API_HASH) as client:
                 ai_summary = analyze_with_gemini(message.raw_text, config["name"])
                 if ai_summary != "IGNORE":
                     requests.post(DISCORD_WEBHOOK, json={
-                        "content": f"✈️ **Japan Flight Deal Alert ({config['name']})!**\n\n{ai_summary}"
+                        "content": f"{DISCORD_PING}\n✈️ **JAPAN FLIGHT ALERT** | *Telegram: {config['name']}*\n\n{ai_summary}"
                     })
