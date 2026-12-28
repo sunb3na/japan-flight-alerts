@@ -53,7 +53,6 @@ response = client.models.generate_content(
 )
 
 result = response.text.strip()
-result = "* **Airline:** Test Airline\n* **Route:** KUL to Tokyo (NRT)\n* **Price / Promo:** RM 888 Test Ping\n* **Dates / Schedule:** June 2027\n* **Link / Source:** System Test"
 
 if result and result != "NONE":
     requests.post(DISCORD_WEBHOOK, json={
