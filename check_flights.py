@@ -46,7 +46,7 @@ def analyze_with_gemini(post_text, group_name):
     )
     return response.text.strip()
 
-cutoff_time = datetime.now(timezone.utc) - timedelta(minutes=11)
+cutoff_time = datetime.now(timezone.utc) - timedelta(minutes=55)
 
 with TelegramClient(StringSession(SESSION_STRING), API_ID, API_HASH) as client:
     for channel_id, config in CHANNELS.items():
