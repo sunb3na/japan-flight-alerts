@@ -1,7 +1,7 @@
 name: Daily Web Flight Search
 on:
   schedule:
-    - cron: '0 1,13 * * *'
+    - cron: '23 1,13 * * *'
   workflow_dispatch:
 
 jobs:
